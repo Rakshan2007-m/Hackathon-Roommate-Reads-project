@@ -1,0 +1,2 @@
+ALTER TABLE hostel_book_requests ADD COLUMN status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'accepted', 'declined'));
+CREATE INDEX idx_hostel_book_requests_status ON hostel_book_requests(status, created_at DESC);

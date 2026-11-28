@@ -1,0 +1,14 @@
+CREATE TABLE hostel_books (
+  id BIGSERIAL PRIMARY KEY,
+  title TEXT NOT NULL,
+  author TEXT NOT NULL DEFAULT '',
+  subject TEXT NOT NULL DEFAULT 'Other',
+  registration TEXT NOT NULL,
+  block TEXT NOT NULL,
+  room TEXT NOT NULL,
+  kind TEXT NOT NULL DEFAULT 'rental' CHECK (kind IN ('rental', 'free')),
+  days INTEGER NOT NULL DEFAULT 14 CHECK (days BETWEEN 1 AND 365),
+  price INTEGER NOT NULL DEFAULT 0 CHECK (price BETWEEN 0 AND 5000),
+  note TEXT NOT NULL DEFAULT '',
+  created_at TIMESTAMP NOT NULL DEFAULT now()
+);

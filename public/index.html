@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roommate Reads — books moving around the hostel</title>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/requests.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">rr</span><span>roommate reads<small>the hostel book shelf</small></span></a>
+  <nav><a href="#browse">Browse books</a><a href="#how">How it works</a><a href="#safety">Stay safe</a></nav>
+  <div class="top-actions">
+    <button class="theme-toggle" id="themeToggle" aria-label="Switch colour theme">◐ <span>Theme</span></button>
+    <button class="inbox-top" id="openInbox">My shelf <span class="pending-badge" id="pendingBadge" hidden>0</span></button>
+    <a class="button button-light account-link" id="accountLink" href="/login?next=%2F">Sign in</a>
+    <button class="button button-dark" id="listTop">List a book <span>↗</span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="live-dot"></span> MADE FOR OUR HOSTEL</p>
+    <h1>Good books<br>should <em>keep moving.</em></h1>
+    <p class="hero-lede">Borrow the book you need for this semester. Lend the one gathering dust. No marketplace fuss — just students helping students.</p>
+    <div class="hero-actions"><a class="button button-dark" href="#browse">Find a book <span>↓</span></a><button class="button button-light" id="listHero">I have a book to lend <span>↗</span></button></div>
+    <div class="trust-line"><div class="avatar-stack"><i>R</i><i>A</i><i>K</i><i>+</i></div><span>A small library, built by the people who live here.</span></div>
+  </div>
+  <div class="hero-art">
+    <div class="paper-note note-top">borrowed for<br><b>the semester</b></div>
+    <div class="book-stack"><div class="book book-one"><span>ENGINEERING<br>MATHEMATICS</span><small>higher edition</small></div><div class="book book-two"><span>THE<br>ALCHEMIST</span><small>paulo coelho</small></div><div class="book book-three"><span>PHYSICS<br>FOR ENGINEERS</span><small>halliday · resnick</small></div></div>
+    <div class="paper-note note-bottom"><span>↗</span> passed on<br>with care</div><div class="scribble">one more<br>chapter, then<br>pass it on <span>↘</span></div>
+  </div>
+</section>
+<section class="ticker"><span>READ MORE, SPEND LESS</span><b>✳</b><span>YOUR HOSTEL, YOUR LIBRARY</span><b>✳</b><span>PASS IT ON</span><b>✳</b><span>READ MORE, SPEND LESS</span></section>
+
+<section class="browse section-wrap" id="browse">
+  <div class="section-head"><div><p class="eyebrow">THE COMMUNITY SHELF</p><h2>Find your next <em>read.</em></h2><p class="subcopy">Books from around the block. Pick one up, pass one on.</p></div><button class="button button-outline" id="browseList">+ List a book</button></div>
+  <div class="filter-row"><div class="tabs"><button class="tab active" data-filter="all">All books <span id="allCount">08</span></button><button class="tab" data-filter="free">Free exchange</button><button class="tab" data-filter="rental">For rent</button></div><div class="search"><span>⌕</span><input id="searchInput" placeholder="Search a title or subject…" aria-label="Search books"></div></div>
+  <p class="book-access-note" id="bookAccessNote" hidden>Sign in to see the live shelf. <a href="/login?next=%2F">Create an account or sign in ↗</a></p>
+  <div id="bookGrid" class="book-grid"><div class="loading">Finding books around the hostel…</div></div>
+  <p class="fineprint">Owner contact appears on each listing. Borrower contact is shared with the owner when a request is sent.</p>
+</section>
+
+<section class="how-section" id="how"><div class="section-wrap how-inner">
+  <div><p class="eyebrow">NO BIG PLATFORM ENERGY</p><h2>Borrow. Read.<br><em>Pass it on.</em></h2><p class="subcopy">A simple loop that keeps useful books in use — and money in your pocket.</p></div>
+  <div class="steps">
+    <article><span>01</span><div><h3>Find what you need</h3><p>Browse the shelf and check the book’s availability, terms and owner contact.</p></div></article>
+    <article><span>02</span><div><h3>Sign in and send a request</h3><p>Use a student account to borrow, lend, and keep your room details saved for next time.</p></div></article>
+    <article><span>03</span><div><h3>Meet in the common area</h3><p>The owner reviews the request in My shelf. Agree on the return date and any fee before the handover.</p></div></article>
+  </div>
+</div></section>
+
+<section class="safety section-wrap" id="safety"><div class="safety-title"><p class="eyebrow">A LITTLE COMMON SENSE</p><h2>Keep the handover <em>easy.</em></h2><p class="subcopy">A few small things make borrowing from someone down the hall feel comfortable.</p></div>
+  <div class="safety-list"><div><span>01</span><p>Meet in the hostel common room or another shared space.</p></div><div><span>02</span><p>Check the book’s condition and edition before you leave.</p></div><div><span>03</span><p>Agree on the return date and any fee in chat first.</p></div><div><span>04</span><p>Keep your student account secure and do not share one-time sign-in codes.</p></div></div>
+</section>
+</main>
+
+<footer><a class="brand" href="#"><span class="brand-mark">rr</span><span>roommate reads<small>made between lectures</small></span></a><span>Good books have a way of finding their next reader.</span><a href="#browse">Back to the shelf ↑</a></footer>
+
+<div class="modal-backdrop" id="modal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close" id="closeModal" aria-label="Close">×</button><p class="eyebrow">ADD TO THE SHELF</p><h2 id="modalTitle">List a book</h2><p class="subcopy">Your saved hostel details will appear on this listing.</p><div class="form-note profile-summary" id="listingProfileSummary"></div>
+<form id="bookForm"><label>Book title<input name="title" required maxlength="120" placeholder="e.g. Engineering Mathematics"></label>
+<div class="form-grid"><label>Author<input name="author" maxlength="80" placeholder="Author name"></label><label>Subject<select name="subject"><option>Engineering</option><option>Science</option><option>Fiction</option><option>Business</option><option>Other</option></select></label></div>
+<div class="form-grid"><label>Available for<select name="kind"><option value="rental">Rent</option><option value="free">Free exchange</option></select></label><label>Usual borrow duration<input type="number" min="1" max="365" name="days" required value="14"><small>days</small></label></div>
+<div class="form-grid"><label>Fee for that period<input type="number" min="0" max="5000" name="price" value="0"><small>₹ · set your fee</small></label><span class="field-spacer"></span></div>
+<label>Anything to know?<textarea name="note" maxlength="180" rows="2" placeholder="Edition, condition, preferred handover time…"></textarea></label>
+<p class="form-note">Your name, registration, block, room and contact come from your account. Contact details are shown publicly on your listing.</p><p class="form-error" id="formError" hidden></p><button class="button button-dark submit" type="submit">Put it on the shelf <span>↗</span></button></form></section></div>
+
+<div class="modal-backdrop" id="requestModal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="requestTitle"><button class="close" id="closeRequest" aria-label="Close">×</button><p class="eyebrow">BORROW FROM A HOSTELMATE</p><h2 id="requestTitle">Send a request</h2><p class="request-owner" id="requestOwner"></p><form id="requestForm"><input type="hidden" name="book_id"><div class="form-note profile-summary" id="borrowerProfileSummary"></div>
+<label>How many days do you need it?<input name="desired_days" type="number" min="1" max="365" value="14" required></label><p class="duration-hint" id="durationHint">Offer a book for the same number of days for a free exchange.</p>
+<label>Book you can offer to swap (optional)<input name="offer_book" maxlength="120" placeholder="Book title"></label><label>How long can you lend it?<input name="offer_days" type="number" min="1" max="365" placeholder="Days"></label>
+<label>Message to the owner<textarea name="message" maxlength="180" rows="2" placeholder="Return date, handover time, or anything else"></textarea></label>
+<p class="form-note">Your saved contact details will be shared with this book’s owner when you send the request.</p><p class="form-error" id="requestError" hidden></p><button class="button button-dark submit" type="submit">Send borrow request <span>↗</span></button></form></section></div>
+
+<div class="modal-backdrop" id="profileModal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="profileTitle"><button class="close" id="closeProfile" aria-label="Close">×</button><p class="eyebrow">YOUR HOSTEL ACCOUNT</p><h2 id="profileTitle">Student details</h2><p class="subcopy">Save these once. We’ll use them for your listings and borrow requests.</p><form id="profileForm">
+<label>Your name<input name="display_name" required maxlength="80" placeholder="Name used in the hostel"></label>
+<label>Registration no.<input name="registration" required maxlength="30" placeholder="Your student registration number"></label>
+<div class="form-grid"><label>Hostel block<input name="block" required maxlength="30" placeholder="e.g. Block B"></label><label>Room no.<input name="room" required maxlength="12" placeholder="e.g. 204"></label></div>
+<label>Contact for hostel students<input name="contact" required maxlength="120" placeholder="Email or phone"></label>
+<label class="consent-line"><input type="checkbox" name="contact_consent" required><span>I understand this contact is shown on my book listings, and shared with an owner when I send a borrow request.</span></label>
+<p class="form-note">Your profile is private to your account. The contact is only shown when you list a book or send a request.</p><p class="form-error" id="profileError" hidden></p><div class="form-actions"><button class="button button-dark submit" type="submit">Save student details <span>↗</span></button><button class="plain-button" id="profileSignOut" type="button">Sign out</button></div></form></section></div>
+
+<div class="modal-backdrop" id="dashboardModal" hidden><section class="modal dashboard-modal" role="dialog" aria-modal="true" aria-labelledby="dashboardTitle"><button class="close" id="closeDashboard" aria-label="Close">×</button><p class="eyebrow">YOUR ACCOUNT</p><h2 id="dashboardTitle">My shelf</h2><p class="subcopy" id="accountEmail"></p>
+<div class="dashboard-tabs"><button class="tab active" data-dashboard="listings">My listings</button><button class="tab" data-dashboard="incoming">Incoming <span id="incomingCount"></span></button><button class="tab" data-dashboard="sent">Sent requests</button></div>
+<div class="dashboard-content" id="dashboardContent"></div>
+<div class="claim-box"><h3>Older listings</h3><p>If you posted a book before accounts were added, claim it here with its PIN. Use the original PIN if that listing is older.</p><form id="claimForm"><label>Older listing PIN<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}|.{12,64}" minlength="4" maxlength="64" required placeholder="Four-digit or original PIN"></label><p class="form-error" id="claimError" hidden></p><button class="button button-outline" type="submit">Claim my older listings</button></form></div>
+<div class="dashboard-footer"><button class="plain-button" id="editProfile" type="button">Edit student details</button><button class="plain-button" id="dashboardSignOut" type="button">Sign out</button></div></section></div>
+<div class="toast" id="toast" role="status"></div>
+</body></html>
